@@ -3,7 +3,6 @@
 #include <iomanip>
 using namespace std;
 
-// Convert education level into readable text
 string educationName(int level) {
     if (level == 1) return "Intermediate";
     if (level == 2) return "Bachelors";
@@ -11,12 +10,10 @@ string educationName(int level) {
     return "Unknown";
 }
 
-// Return formatted text
 string prettyText(string text) {
     return text;
 }
 
-// Display all candidates
 void showCandidates(const Candidate* c, int n) {
 
     cout << "\n========== CANDIDATES ==========\n";
@@ -38,7 +35,6 @@ void showCandidates(const Candidate* c, int n) {
     }
 }
 
-// Display all jobs
 void showJobs(const Job* j, int n) {
 
     cout << "\n========== JOB VACANCIES ==========\n";
@@ -60,7 +56,6 @@ void showJobs(const Job* j, int n) {
     }
 }
 
-// Display best jobs for a candidate
 void showTopJobs(const Candidate* c, const Job* jobs,
     int jobCount, int topN) {
 
@@ -110,7 +105,6 @@ void showTopJobs(const Candidate* c, const Job* jobs,
     }
 }
 
-// Display best candidates for a job
 void showTopCandidates(const Job* j, const Candidate* cands,
     int candCount, int topN) {
 
@@ -142,7 +136,6 @@ void showTopCandidates(const Job* j, const Candidate* cands,
     }
 }
 
-// Display compatibility matrix
 void showMatrix(const Candidate* cands, int candCount,
     const Job* jobs, int jobCount) {
 
