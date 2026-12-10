@@ -92,11 +92,14 @@ int index;
                 candidateCount,
                 "candidates.txt"
             );
+
             saveJobs(
                 jobs,
                 jobCount,
                 "jobs.txt"
             );
+
+            cout << "\nProject data saved successfully!\n";
             break;
         case 0:
             saveCandidates(
