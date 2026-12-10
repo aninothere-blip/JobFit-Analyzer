@@ -162,21 +162,12 @@ void showMatrix(const Candidate* cands, int candCount,
 
         for (int j = 0; j < jobCount; j++) {
 
-            bool eligible =
-                cands[i].education >= jobs[j].minEducation &&
-                cands[i].experience >= jobs[j].minExperience;
+            double score = calculateScore(
+                &cands[i], &jobs[j]
+            );
 
-            if (!eligible) {
-                cout << setw(20) << "Not Eligible";
-            }
-            else {
-                double score = calculateScore(
-                    &cands[i], &jobs[j]
-                );
-
-                cout << setw(19) << fixed
-                    << setprecision(1) << score << "%";
-            }
+            cout << setw(19) << fixed
+                << setprecision(1) << score << "%";
         }
 
         cout << endl;
