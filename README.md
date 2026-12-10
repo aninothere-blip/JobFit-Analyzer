@@ -82,15 +82,7 @@ Responsibilities:
 - Implemented candidate-job matching logic (`matching.cpp`).
 - Built persistent file loading and saving (`fileio.cpp`).
 
-### 2. Aqsa Rehman
-**GitHub:** [aqsarehh01](https://github.com/aqsarehh01)  
-**Enrollment #:** 09-131262-019
-
-Responsibilities:
-- Created sample datasets and record management functions (`data.cpp`).
-- Designed formatted console output and the compatibility matrix (`Display.cpp`).
-
-### 3. Shumail Bhatti
+### 2. Shumail Bhatti
 **GitHub:** [iShumailBhatti](https://github.com/iShumailBhatti)  
 **Enrollment #:** 09-131262-085
 
@@ -98,6 +90,14 @@ Responsibilities:
 - Designed project structures, constants, and function prototypes (`structures.h`).
 - Implemented sorting and ranking logic (`ranking.cpp`).
 - Integrated dynamic candidate/job creation, case-insensitive matching, and weighted scoring updates across modules.
+
+### 3. Aqsa Rehman
+**GitHub:** [aqsarehh01](https://github.com/aqsarehh01)  
+**Enrollment #:** 09-131262-019
+
+Responsibilities:
+- Created sample datasets and record management functions (`data.cpp`).
+- Designed formatted console output and the compatibility matrix (`Display.cpp`).
 
 ## Development and Collaboration
 
