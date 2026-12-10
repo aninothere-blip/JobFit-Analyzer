@@ -1,0 +1,5 @@
+4
+"Ali" 3 "C++" "HTML" "SQL" 2 2
+"Sara" 3 "Python" "HTML" "CSS" 3 3
+"Ahmed" 2 "C++" "Python" 2 1
+"Ayesha" 3 "HTML" "CSS" "Java" 3 2

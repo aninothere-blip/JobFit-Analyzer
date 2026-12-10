@@ -1,5 +1,6 @@
 #include "structures.h"
-int loadSampleCandidates(andidate* cands) {
+
+int loadSampleCandidates(Candidate* cands) {
 
     cands[0].name = "Ali";
     cands[0].skills[0] = "C++";
