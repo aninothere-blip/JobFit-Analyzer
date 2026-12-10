@@ -8,24 +8,22 @@ const int MAX_CANDIDATES = 20;
 const int MAX_JOBS = 10;
 const int MAX_SKILLS = 5;
 
-// Education levels: 1 = Intermediate, 2 = Bachelors, 3 = Masters
 struct Candidate {
     string name;
     string skills[MAX_SKILLS];
     int skillCount;
     int education;
-    int experience;      // years
+    int experience;     
 };
 
 struct Job {
     string title;
-    string skills[MAX_SKILLS];   // required skills
+    string skills[MAX_SKILLS];   
     int skillCount;
     int minEducation;
-    int minExperience;           // years
+    int minExperience;          
 };
 
-// One candidate-job pair with its score
 struct Match {
     const Candidate* cand;
     const Job* job;
