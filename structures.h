@@ -35,8 +35,11 @@ struct Match {
 // data.cpp
 int loadSampleCandidates(Candidate* cands);
 int loadSampleJobs(Job* jobs);
+void addCandidate(Candidate* cands, int* candCount);
+void addJob(Job* jobs, int* jobCount);
 
 // matching.cpp
+string toLowerCase(string text);
 bool hasSkill(const Candidate* c, const string& skill);
 double calculateScore(const Candidate* c, const Job* j);
 int findMissingSkills(const Candidate* c, const Job* j, string* missing);

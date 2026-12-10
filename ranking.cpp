@@ -27,17 +27,13 @@ int rankJobsForCandidate(const Candidate* c,
 
     for (int i = 0; i < jobCount; i++) {
 
-        if (c->education >= jobs[i].minEducation &&
-            c->experience >= jobs[i].minExperience) {
+        results[count].cand = c;
+        results[count].job = &jobs[i];
 
-            results[count].cand = c;
-            results[count].job = &jobs[i];
+        results[count].score =
+            calculateScore(c, &jobs[i]);
 
-            results[count].score =
-                calculateScore(c, &jobs[i]);
-
-            count++;
-        }
+        count++;
     }
 
     sortMatches(results, count);
@@ -55,17 +51,13 @@ int rankCandidatesForJob(const Job* j,
 
     for (int i = 0; i < candCount; i++) {
 
-        if (cands[i].education >= j->minEducation &&
-            cands[i].experience >= j->minExperience) {
+        results[count].cand = &cands[i];
+        results[count].job = j;
 
-            results[count].cand = &cands[i];
-            results[count].job = j;
+        results[count].score =
+            calculateScore(&cands[i], j);
 
-            results[count].score =
-                calculateScore(&cands[i], j);
-
-            count++;
-        }
+        count++;
     }
 
     sortMatches(results, count);

@@ -1,4 +1,7 @@
 #include "structures.h"
+#include <iostream>
+#include <limits>
+using namespace std;
 
 int loadSampleCandidates(Candidate* cands) {
 
@@ -36,7 +39,6 @@ int loadSampleCandidates(Candidate* cands) {
     return 4;
 }
 
-
 int loadSampleJobs(Job* jobs) {
 
     jobs[0].title = "C++ Developer";
@@ -69,4 +71,92 @@ int loadSampleJobs(Job* jobs) {
     jobs[3].minExperience = 2;
 
     return 4;
+}
+
+void addCandidate(Candidate* cands, int* candCount) {
+    if (*candCount >= MAX_CANDIDATES) {
+        cout << "\nCandidate list is full!\n";
+        return;
+    }
+
+    Candidate* current = &cands[*candCount];
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    cout << "\n========== ADD NEW CANDIDATE ==========\n";
+    cout << "Enter Name: ";
+    getline(cin, current->name);
+
+    cout << "Education (1 = Intermediate, 2 = Bachelors, 3 = Masters): ";
+    while (!(cin >> current->education) || current->education < 1 || current->education > 3) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Enter 1, 2, or 3: ";
+    }
+
+    cout << "Experience (years): ";
+    while (!(cin >> current->experience) || current->experience < 0) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Enter 0 or more: ";
+    }
+
+    cout << "How many skills (1 to " << MAX_SKILLS << ")? ";
+    while (!(cin >> current->skillCount) || current->skillCount < 1 || current->skillCount > MAX_SKILLS) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Enter between 1 and " << MAX_SKILLS << ": ";
+    }
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    for (int i = 0; i < current->skillCount; i++) {
+        cout << "Enter Skill " << i + 1 << ": ";
+        getline(cin, current->skills[i]);
+    }
+
+    (*candCount)++;
+    cout << "\nCandidate added successfully!\n";
+}
+
+void addJob(Job* jobs, int* jobCount) {
+    if (*jobCount >= MAX_JOBS) {
+        cout << "\nJob list is full!\n";
+        return;
+    }
+
+    Job* current = &jobs[*jobCount];
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    cout << "\n========== ADD NEW JOB ==========\n";
+    cout << "Enter Job Title: ";
+    getline(cin, current->title);
+
+    cout << "Minimum Education (1 = Intermediate, 2 = Bachelors, 3 = Masters): ";
+    while (!(cin >> current->minEducation) || current->minEducation < 1 || current->minEducation > 3) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Enter 1, 2, or 3: ";
+    }
+
+    cout << "Minimum Experience (years): ";
+    while (!(cin >> current->minExperience) || current->minExperience < 0) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Enter 0 or more: ";
+    }
+
+    cout << "How many required skills (1 to " << MAX_SKILLS << ")? ";
+    while (!(cin >> current->skillCount) || current->skillCount < 1 || current->skillCount > MAX_SKILLS) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Enter between 1 and " << MAX_SKILLS << ": ";
+    }
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    for (int i = 0; i < current->skillCount; i++) {
+        cout << "Enter Required Skill " << i + 1 << ": ";
+        getline(cin, current->skills[i]);
+    }
+
+    (*jobCount)++;
+    cout << "\nJob added successfully!\n";
 }
